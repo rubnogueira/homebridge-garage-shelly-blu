@@ -1,0 +1,103 @@
+{
+  "pluginAlias": "GarageShellyBlu",
+  "pluginType": "accessory",
+  "singular": false,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Garage door name",
+        "type": "string",
+        "default": "Garage Door",
+        "required": true
+      },
+      "host": {
+        "title": "Shelly IP address",
+        "type": "string",
+        "required": true,
+        "placeholder": "192.168.1.185"
+      },
+      "switchId": {
+        "title": "Relay (switch) id",
+        "type": "integer",
+        "default": 0
+      },
+      "sensorId": {
+        "title": "BLU door sensor id (bthomesensor, obj_id 45)",
+        "type": "integer",
+        "default": 202
+      },
+      "model": {
+        "title": "What a button press does while the door moves",
+        "type": "string",
+        "default": "stop",
+        "oneOf": [
+          {
+            "title": "Stops (open > stop > close > stop)",
+            "enum": ["stop"]
+          },
+          {
+            "title": "Reverses direction",
+            "enum": ["reverse"]
+          }
+        ]
+      },
+      "pulseSec": {
+        "title": "Press length (seconds)",
+        "type": "number",
+        "default": 0.5,
+        "minimum": 0.1
+      },
+      "pulseGapMs": {
+        "title": "Gap between presses when several are needed (ms)",
+        "type": "integer",
+        "default": 800
+      },
+      "openSec": {
+        "title": "Full open time, closed to fully open (seconds)",
+        "type": "number",
+        "default": 20
+      },
+      "closeSec": {
+        "title": "Full close time, fully open to closed (seconds)",
+        "type": "number",
+        "default": 20
+      },
+      "closeExtraSec": {
+        "title": "Extra seconds (on top of full close time) before a close that never reached the sensor counts as reversed",
+        "type": "number",
+        "default": 10
+      },
+      "startGraceSec": {
+        "title": "Ignore stale 'closed' after a press for (seconds)",
+        "type": "integer",
+        "default": 15
+      },
+      "sensorPollSec": {
+        "title": "Sensor safety poll (seconds, 0 = off)",
+        "type": "number",
+        "default": 2
+      },
+      "showButton": {
+        "title": "Add a press-button tile",
+        "type": "boolean",
+        "default": true
+      },
+      "buttonName": {
+        "title": "Button name",
+        "type": "string",
+        "default": "Garage Button"
+      },
+      "buttonResetMs": {
+        "title": "Button tile resets after (ms)",
+        "type": "integer",
+        "default": 100
+      },
+      "debug": {
+        "title": "Debug logging",
+        "type": "boolean",
+        "default": false
+      }
+    }
+  }
+}

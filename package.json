@@ -1,0 +1,43 @@
+{
+  "name": "homebridge-garage-shelly-blu",
+  "displayName": "Garage Door (Shelly + BLU sensor)",
+  "version": "1.7.0",
+  "description": "One HomeKit garage door from a Shelly Gen2+ relay and a Shelly BLU Door/Window sensor, with direction tracking from relay pulses. Local WebSocket, no MQTT, no Shelly script.",
+  "keywords": [
+    "blu",
+    "bthome",
+    "garage",
+    "homebridge-plugin",
+    "shelly"
+  ],
+  "license": "MIT",
+  "files": [
+    "dist",
+    "config.schema.json"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "rolldown -c",
+    "typecheck": "tsc",
+    "lint": "oxlint --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "node --test 'src/**/*.test.ts'",
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test",
+    "prepack": "pnpm build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "homebridge": "^2.5.1",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "rolldown": "^1.5.1",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "homebridge": "^1.8.0 || ^2.0.0",
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@12.2.1"
+}
