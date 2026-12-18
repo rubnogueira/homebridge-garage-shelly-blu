@@ -6,7 +6,6 @@ on:
 
 permissions:
   contents: write # GitHub release
-  id-token: write # npm provenance / trusted publishing
 
 jobs:
   release:
@@ -18,7 +17,6 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-          registry-url: https://registry.npmjs.org
 
       - run: pnpm install --frozen-lockfile
 
@@ -29,11 +27,6 @@ jobs:
 
       - name: Pack (builds dist via prepack)
         run: pnpm pack
-
-      - name: Publish to npm
-        run: npm publish ./*.tgz --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: GitHub release
         run: gh release create "$GITHUB_REF_NAME" ./*.tgz --generate-notes

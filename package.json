@@ -1,7 +1,7 @@
 {
   "name": "homebridge-garage-shelly-blu",
   "displayName": "Garage Door (Shelly + BLU sensor)",
-  "version": "1.7.0",
+  "version": "1.0.0",
   "description": "One HomeKit garage door from a Shelly Gen2+ relay and a Shelly BLU Door/Window sensor, with direction tracking from relay pulses. Local WebSocket, no MQTT, no Shelly script.",
   "keywords": [
     "blu",
