@@ -1,11 +1,14 @@
 name: Release
 
+# Releases automatically when the version in package.json changes on main.
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: [package.json]
+  workflow_dispatch:
 
 permissions:
-  contents: write # GitHub release
+  contents: write # tag + GitHub release
 
 jobs:
   release:
@@ -18,17 +21,28 @@ jobs:
           node-version: 24
           cache: pnpm
 
-      - run: pnpm install --frozen-lockfile
+      - name: Skip if this version is already released
+        id: version
+        run: |
+          tag="v$(node -p 'require("./package.json").version')"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            echo "$tag already exists - nothing to release"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Tag must match package.json version
-        run: test "${GITHUB_REF_NAME#v}" = "$(node -p 'require("./package.json").version')"
+      - if: steps.version.outputs.skip != 'true'
+        run: pnpm install --frozen-lockfile
 
-      - run: pnpm check
+      - if: steps.version.outputs.skip != 'true'
+        run: pnpm check
 
       - name: Pack (builds dist via prepack)
+        if: steps.version.outputs.skip != 'true'
         run: pnpm pack
 
-      - name: GitHub release
-        run: gh release create "$GITHUB_REF_NAME" ./*.tgz --generate-notes
+      - name: Tag and GitHub release
+        if: steps.version.outputs.skip != 'true'
+        run: gh release create "${{ steps.version.outputs.tag }}" ./*.tgz --target "$GITHUB_SHA" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
