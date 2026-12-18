@@ -15,11 +15,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-          cache: pnpm
 
       - name: Skip if this version is already released
         id: version
@@ -30,6 +25,14 @@ jobs:
             echo "$tag already exists - nothing to release"
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - if: steps.version.outputs.skip != 'true'
+        uses: pnpm/action-setup@v4
+      - if: steps.version.outputs.skip != 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
 
       - if: steps.version.outputs.skip != 'true'
         run: pnpm install --frozen-lockfile
